@@ -1,0 +1,304 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-primary: var(--c-primary);
+  --color-secondary: var(--c-secondary);
+  --color-accent: var(--c-accent);
+  --color-bg: var(--c-bg);
+  --color-fg: var(--c-text);
+  --font-display: 'Anton', 'Impact', system-ui, sans-serif;
+  --font-digital: 'Orbitron', ui-monospace, monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+  --c-primary: #2563eb;
+  --c-secondary: #7c3aed;
+  --c-accent: #22d3ee;
+  --c-bg: #050816;
+  --c-text: #f8fafc;
+  --chase: 1.4s;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- fundo de palco ---------- */
+.stage-bg {
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 45%, color-mix(in srgb, var(--c-primary) 35%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 15% 20%, color-mix(in srgb, var(--c-secondary) 30%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 50% 110%, color-mix(in srgb, var(--c-accent) 22%, transparent), transparent 70%),
+    var(--c-bg);
+}
+.stage-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--c-accent) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--c-accent) 9%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 85%);
+}
+.beam {
+  position: absolute;
+  top: -20%;
+  width: 22vmax;
+  height: 140%;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--c-accent) 22%, transparent), transparent 70%);
+  filter: blur(18px);
+  transform-origin: top center;
+  mix-blend-mode: screen;
+  animation: sweep 9s ease-in-out infinite alternate;
+  opacity: 0.55;
+}
+@keyframes sweep {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(22deg); }
+}
+
+/* ---------- textos ---------- */
+.title-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--c-accent) 55%, white) 45%, var(--c-primary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 0 color-mix(in srgb, var(--c-primary) 60%, black))
+    drop-shadow(0 10px 24px color-mix(in srgb, var(--c-primary) 55%, transparent));
+}
+.text-glow {
+  text-shadow: 0 0 18px color-mix(in srgb, var(--c-accent) 70%, transparent);
+}
+
+/* ---------- vidro / painéis ---------- */
+.glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.neon-border {
+  position: relative;
+}
+.neon-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--angle, 0deg), var(--c-primary), var(--c-accent), var(--c-secondary), var(--c-primary));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotate-angle 4s linear infinite;
+  pointer-events: none;
+}
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes rotate-angle {
+  to { --angle: 360deg; }
+}
+
+/* ---------- botões ---------- */
+.btn-cta {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c-primary) 75%, white), var(--c-primary) 45%, color-mix(in srgb, var(--c-primary) 70%, black));
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--c-accent) 60%, transparent),
+    0 10px 30px color-mix(in srgb, var(--c-primary) 60%, transparent),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease;
+}
+.btn-cta:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+.btn-cta:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+.btn-cta:disabled {
+  filter: grayscale(0.6) brightness(0.7);
+}
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: shine 3.2s ease-in-out infinite;
+}
+@keyframes shine {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* ---------- roleta ---------- */
+.bulb {
+  fill: #fff;
+  animation: bulb var(--chase) steps(1, end) infinite;
+}
+.bulb.odd {
+  animation-delay: calc(var(--chase) / -2);
+}
+@keyframes bulb {
+  0% { fill: #ffffff; filter: drop-shadow(0 0 6px var(--c-accent)) drop-shadow(0 0 12px var(--c-accent)); opacity: 1; }
+  50% { fill: color-mix(in srgb, var(--c-accent) 35%, #1e293b); filter: none; opacity: 0.55; }
+}
+.wheel-halo {
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-primary) 55%, transparent) 0%, color-mix(in srgb, var(--c-secondary) 25%, transparent) 45%, transparent 70%);
+  animation: halo 3s ease-in-out infinite;
+}
+.spinning .wheel-halo {
+  animation-duration: 0.6s;
+}
+@keyframes halo {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.hub {
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.7), transparent 32%),
+    conic-gradient(from 200deg, color-mix(in srgb, var(--c-primary) 60%, white), var(--c-primary), color-mix(in srgb, var(--c-secondary) 80%, black), var(--c-primary), color-mix(in srgb, var(--c-primary) 60%, white));
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.85),
+    0 0 0 9px color-mix(in srgb, var(--c-primary) 65%, black),
+    0 0 30px 6px color-mix(in srgb, var(--c-accent) 55%, transparent),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.45),
+    inset 0 4px 10px rgba(255, 255, 255, 0.35);
+  transition: scale 0.2s ease, filter 0.2s ease;
+}
+.hub:hover:not(:disabled) {
+  scale: 1.06;
+  filter: brightness(1.15);
+}
+.hub:active:not(:disabled) {
+  scale: 0.96;
+}
+.hub-pulse {
+  animation: hub-pulse 1.6s ease-out infinite;
+}
+@keyframes hub-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-accent) 70%, transparent); }
+  100% { box-shadow: 0 0 0 28px transparent; }
+}
+
+/* ---------- cronômetro ---------- */
+.digital {
+  font-family: var(--font-digital);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.timer-box {
+  background: linear-gradient(180deg, #0b1020, #03050c);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--timer-color) 70%, transparent),
+    0 0 40px color-mix(in srgb, var(--timer-color) 40%, transparent),
+    inset 0 0 30px rgba(0, 0, 0, 0.8);
+}
+.timer-digits {
+  color: var(--timer-color);
+  text-shadow: 0 0 10px var(--timer-color), 0 0 28px color-mix(in srgb, var(--timer-color) 70%, transparent);
+}
+.timer-warning {
+  animation: warn-pulse 1s ease-in-out infinite;
+}
+@keyframes warn-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+.timer-zero {
+  animation: zero-flash 0.5s steps(2, end) infinite;
+}
+@keyframes zero-flash {
+  50% { opacity: 0.25; }
+}
+.blink-colon {
+  animation: colon 1s steps(2, end) infinite;
+}
+@keyframes colon {
+  50% { opacity: 0.2; }
+}
+
+/* ---------- vencedor ---------- */
+.rays {
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--c-accent) 26%, transparent) 0deg 7deg, transparent 7deg 18deg);
+  mask-image: radial-gradient(circle, black 0%, transparent 65%);
+  animation: spin-slow 22s linear infinite;
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.winner-name {
+  background: linear-gradient(180deg, #fff 10%, color-mix(in srgb, var(--c-accent) 60%, white) 55%, var(--c-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--c-accent) 70%, transparent)) drop-shadow(0 6px 0 color-mix(in srgb, var(--c-primary) 70%, black));
+}
+
+/* ---------- admin ---------- */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.field {
+  width: 100%;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.55rem 0.75rem;
+  color: inherit;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.field:focus {
+  border-color: var(--c-accent);
+  background: rgba(255, 255, 255, 0.09);
+}
+input[type='range'] {
+  accent-color: var(--c-accent);
+}
+input[type='color'] {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  width: 44px;
+  height: 36px;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
+input[type='color']::-webkit-color-swatch { border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .beam, .rays, .shine::after { animation: none; }
+}
